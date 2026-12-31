@@ -1,12 +1,14 @@
 # Create2be – Cloudflare and WP-Optimize refresh
 
+**[⬇ Download the plugin (ZIP)](https://github.com/Create2be/create2be-cloudflare-refresh/releases/latest/download/create2be-cloudflare-refresh.zip)** — do not use the green **Code** button, which does not provide an installable version.
+
 Purges the WP-Optimize and Cloudflare caches as soon as public content is published, updated or removed.
 
 **Version** 1.0.2 · **WordPress** 6.7 or later · **PHP** 7.4 or later
 
 ## Installation
 
-1. [Download the latest version](https://github.com/Create2be/create2be-cloudflare-refresh/releases/latest/download/create2be-cloudflare-refresh.zip) (ZIP).
+1. Download the ZIP with the link above.
 2. In WordPress, go to **Plugins → Add Plugin → Upload Plugin**.
 3. Select the ZIP, install it, then activate the plugin.
 
