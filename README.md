@@ -4,7 +4,7 @@
 
 Purges the WP-Optimize and Cloudflare caches as soon as public content is published, updated or removed.
 
-**Version** 1.0.2 · **WordPress** 6.7 or later · **PHP** 7.4 or later
+**Version** 1.1.0 · **WordPress** 6.7 or later · **PHP** 7.4 or later
 
 ## Installation
 
@@ -14,7 +14,13 @@ Purges the WP-Optimize and Cloudflare caches as soon as public content is publis
 
 Do not use GitHub's **Code → Download ZIP** button: the folder it contains has a different name, and WordPress would install it as a separate plugin.
 
-To update, upload the new ZIP over the previous version. WordPress does not announce new versions: use **Watch → Custom → Releases** on GitHub to be notified.
+## Updates
+
+From version 1.1.0, new versions appear in **Dashboard → Updates** like any other plugin, and in tools that rely on WordPress update data, such as MainWP. The plugin must be active.
+
+To go from an earlier version to 1.1.0, upload the new ZIP over the previous version. With MainWP, use **Install Plugins → Upload .zip file** and select **Overwrite existing version**.
+
+The site reads a small file attached to the latest GitHub release, when WordPress checks for updates. The plugin sends neither the site address nor any other information about the site; as with any request, GitHub sees the server's IP address. A new version can take up to 12 hours to appear: use **Check again** on the Updates page to see it sooner.
 
 ## Background
 
@@ -62,11 +68,24 @@ add_filter( 'c2b_cloudflare_refresh_post_type', function ( $relevant, $type ) {
 
 Uninstalling the plugin removes the only option it stores.
 
+## Changelog
+
+- **1.1.0**: new versions are offered in WordPress and MainWP.
+- **1.0.2**: previous version.
+
 ## Automated tests
 
 [GitHub Actions](https://github.com/Create2be/create2be-cloudflare-refresh/actions) tests the plugin every week, and on every code change, with the current versions of WordPress, WP-Optimize and Cloudflare, as well as with the upcoming version of WordPress.
 
 The admin notices are currently in French only.
+
+## Publishing a new version
+
+1. Change `Version` in `create2be-cloudflare-refresh.php`, and `Tested up to`, `Requires at least` or `Requires PHP` if needed. Update this README.
+2. Push to `main` and wait for the tests to pass.
+3. Publish a GitHub release whose tag is the bare version number. Do not mark it as a pre-release.
+
+The release workflow then attaches the ZIP and `update.json`, which announces the version to the sites. Every site with the plugin will be offered this version: test it on a staging site first. If a release is faulty, publish a corrected version with a higher number.
 
 ## License
 

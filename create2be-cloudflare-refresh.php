@@ -2,9 +2,11 @@
 /**
  * Plugin Name:       Create2be – Cloudflare and WP-Optimize refresh
  * Description:       Vide les caches de WP-Optimize et de Cloudflare dès qu'un contenu public est publié, modifié ou retiré, quel que soit le rôle de l'utilisateur.
- * Version:           1.0.2
+ * Version:           1.1.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
+ * Tested up to:      7.2
+ * Update URI:        https://github.com/Create2be/create2be-cloudflare-refresh
  * Author:            Create2be
  * Author URI:        https://create2.be
  * License:           GPL-2.0-or-later
@@ -16,6 +18,8 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+require_once __DIR__ . '/updates.php';
 
 final class C2B_Cloudflare_Refresh {
 
